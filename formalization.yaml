@@ -7,10 +7,12 @@ project:
     google-deepmind/formal-conjectures (commit e67fd72ee1f47cc0f1056536be90f642ba124d55) character
     for character: (1) universal two-parameter infinite-family sharpness for Conjecture 255
     (conjecture255.variants.fixed_total_domination_sharp), proving that for every t >= 2 and every
-    c > t / (t - 1) there exists a connected self-centered graph G with total domination number
-    gamma_t(G) = t and t * maxEdgeNeighborhood(G) < c * |center(G)| (via K_2 for t = 2 and a
-    self-centered diameter-2 grid-star family GridStar(t - 1, m) on 1 + (t - 1) + (t - 1) m^2
-    vertices for t >= 3); and (2) structural zero-native_decide counterexample disproofs for five
+    c > t / (t - 1) there exists a finite connected graph G with total domination number
+    gamma_t(G) = t and t * maxEdgeNeighborhood(G) < c * |center(G)|; the proof witnesses this
+    existence via K_2 for t = 2 and via a diameter-2 grid-star family GridStar(t - 1, m) on
+    1 + (t - 1) + (t - 1) m^2 vertices for t >= 3 (whose constructed witnesses are additionally
+    self-centered, i.e., center(G) = Set.univ, as an auxiliary proof property not asserted in the
+    theorem statement); and (2) structural zero-native_decide counterexample disproofs for five
     extremal independence, induced-forest, induced-tree, Havel-Hakimi residue, and annihilation
     conjectures: Conjecture 95 (11-vertex bipartite witness with alpha >= 7, f <= 8, path >= 8),
     Conjecture 104 (18-vertex cubic bipartite witness with alpha >= 9, rad <= 4, lambda_max <= 3,
@@ -106,9 +108,14 @@ alignment:
     module: Solution
     status: proved
     note: >-
-      Proved for t = 2 via K_2 on Fin 2 and for t >= 3 (k = t - 1 >= 2) via the self-centered
-      diameter-2 grid-star graph GridStar(k, m) on 1 + k + k m^2 vertices with exact total
-      domination number k + 1 = t, center = Set.univ, and maxEdgeNeighborhood <= m^2 + 4 k m + k + 2.
+      Theorem statement asserts that for every t >= 2 and c > t / (t - 1) there exists a finite
+      connected graph G with G.totalDominationNumber = t and
+      (t * maxEdgeNeighborhood G : ℝ) < c * G.center.ncard. The proof constructs K_2 on Fin 2 for
+      t = 2 and the diameter-2 grid-star graph GridStar(k, m) (k = t - 1 >= 2) on 1 + k + k m^2
+      vertices for t >= 3; self-centeredness (G.center = Set.univ) and the edge-neighborhood bound
+      maxEdgeNeighborhood <= m^2 + 4 k m + k + 2 are auxiliary properties of these specific
+      witnesses established in WowiiWave9Proofs.lean to evaluate G.center.ncard, not conjuncts of
+      the theorem conclusion.
   - source: 'DeLaVina WOWII Conjecture 95 disproof (alpha(G) <= ceil(f(G) - ln path(G)) fails on an 11-vertex bipartite graph)'
     lean: WrittenOnTheWallII.GraphConjecture95.conjecture95
     module: Solution
