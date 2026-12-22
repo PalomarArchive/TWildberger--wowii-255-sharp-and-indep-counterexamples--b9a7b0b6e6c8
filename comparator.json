@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp",
+    "WrittenOnTheWallII.GraphConjecture95.conjecture95",
+    "WrittenOnTheWallII.GraphConjecture104.conjecture104",
+    "WrittenOnTheWallII.GraphConjecture105.conjecture105",
+    "WrittenOnTheWallII.GraphConjecture110.conjecture110",
+    "WrittenOnTheWallII.GraphConjecture447b.conjecture447b"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
